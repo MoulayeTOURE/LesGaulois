@@ -17,9 +17,24 @@ public class Gaulois {
 		System.out.println(prendreParole() + "\"" + texte + "\"");
 	}
 	private String prendreParole() {
-	return "Le gaulois " + nom + " : ";
+	return "Le Gaulois " + nom + " : ";
 	
 	}
+
+	public int getForce() {
+		return force;
+	}
+	public static void main(String[] args) {
+		Gaulois asterix = new Gaulois("Astérix", 8);		
+		System.out.println(asterix);
+	}
+
+	@Override
+	public String toString() {
+		return nom;
+	}
+	
+	
 	
 	
 	
