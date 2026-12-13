@@ -3,10 +3,15 @@ package personnages;
 public class Romain {
 	private String nom;
 	private int force;
+	private boolean isInvariantVerified() {
+	    return force >= 0;
+	}
 
 	public Romain(String nom, int force) {
 		this.nom = nom;
 		this.force = force;
+	    assert isInvariantVerified();
+
 	}
 
 	public String getNom() {
@@ -22,13 +27,22 @@ public class Romain {
 	}
 
 	public void recevoirCoup(int forceCoup) {
-		force = force - forceCoup;
-		if (force < 1) {
-			force = 0;
-			parler("J'abandonne !");
-		} else {
-			parler("Aïe");
-		}
+	    assert forceCoup > 0;              // pre-condition
+	    int forceDebut = force;            
+	    force = force - forceCoup;
+	    if (force < 1) {
+	        force = 0;
+	        parler("J'abandonne !");
+	    } else {
+	        parler("Aïe");
+	    }
+	    assert force < forceDebut;         // post-condition
+	    assert isInvariantVerified();      // invariant
 	}
+	
+	public static void main(String[] args) {
+		Romain minus = new Romain("Minus", 6);
+		minus.recevoirCoup(3);
+		}
 
 }
